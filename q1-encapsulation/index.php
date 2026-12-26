@@ -1,5 +1,5 @@
 <?php
-// Name:Glbi Christian Tetteh
+// Name: Gbli Christian Tetteh
 // Student ID: 22447916
 // Question 1: Testing
 

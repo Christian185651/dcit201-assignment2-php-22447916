@@ -2,7 +2,7 @@
 Student ID: 22447916
 Student Name:GBLI CHRISTIAN TETTEH
 ## EXPECTED OUTPUT
-
+## q1-encapsulation
 ADDING VALID SCORES
 bool(true)
 bool(true)
@@ -81,3 +81,87 @@ This ensures that the student's identity remains consistent.
 The scores array is private to prevent unauthorized modification.
 If the scores were public, external code could add invalid scores or overwrite existing scores without validation.
 Making the scores private ensures that all additions go through the addScore() Method
+
+
+## q2-inheritance
+PRODUCT SUMMARIES
+
+Jasmine Rice 5kg (FD-001) - GHS 120.00 | Expiry Date: 2025-06-15
+Milo 400g (FD-002) - GHS 65.00 | Expiry Date: 2027-12-31
+HP Laptop (EL-001) - GHS 4,500.00 | Warranty: 24 months
+Samsung Galaxy (SP-001) - GHS 3,200.00 | Warranty: 12 months | Storage: 128GB
+
+FOOD EXPIRY TEST
+
+Jasmine Rice expired? bool(true)
+Milo expired? bool(false)
+
+SMARTPHONE DISCOUNT TEST
+
+Before Discount:
+Samsung Galaxy (SP-001) - GHS 3,200.00 | Warranty: 12 months | Storage: 128GB
+
+After 10% Discount:
+Samsung Galaxy (SP-001) - GHS 2,880.00 | Warranty: 12 months | Storage: 128GB
+
+INHERITED METHODS
+
+Phone SKU: SP-001
+Phone Price: GHS 2880
+
+INHERITANCE TEST
+
+Is SmartPhone a Product? bool(true)
+Is SmartPhone an ElectronicItem? bool(true)
+Immediate Parent Class: ElectronicItem
+
+INVALID DISCOUNT TEST
+
+Error: Discount must be between 0 and 100.
+
+
+
+## Testing the Final Method 
+public function getSku(): string
+{
+    return "NEW-SKU";
+}
+
+PHP produced an error:
+
+Fatal error: Cannot override final method Product::getSku()
+
+The getSku() method in Product was declared as:
+final public function getSku(): string
+The final keyword prevents subclasses from overriding the method.
+Therefore, FoodItem cannot redefine getSku().
+
+
+## Why Can SmartPhone Access $this->name but Not $this->sku?
+The $name property is declared as:
+protected string $name;
+Protected properties can be accessed within the class where they are declared and its subclasses.
+Since SmartPhone inherits from ElectronicItem, which inherits from Product, it can access $this->name.
+
+However, $sku is declared as:
+private string $sku;
+Private properties can only be accessed directly within the class that declares them.
+Therefore, SmartPhone cannot directly access the private $sku property of Product.
+
+Instead, it must use:
+$this->getSku();
+This method is public and inherited from Product.
+Why Can't FoodItem Override getSku()?
+The getSku() method is declared as final in the Product class.
+final public function getSku(): string
+
+When an attempt is made to override it in FoodItem, PHP produces a fatal error:
+Fatal error: Cannot override final method Product::getSku()
+
+This happens because the final keyword prevents child classes from changing the implementation of the method.
+
+## Why Is applyDiscount() Defined Only in Product
+The applyDiscount() method is defined in the parent class because all products can receive discounts.
+Through inheritance, FoodItem, ElectronicItem, and SmartPhone can use the method without rewriting it.
+
+This promotes code reuse and reduces duplication.
