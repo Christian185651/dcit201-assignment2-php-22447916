@@ -208,3 +208,65 @@ CashPayment returns zero fees.
 BankTransfer returns a fixed fee of GHS 3.50.
 Therefore, the same checkout() function produces different results depending on the payment object received.
 No conditional statements are required to identify the object's class.
+
+## How can a gift voucher be added?
+To support a new payment type, we would create a class called GiftVoucher that implements the PaymentMethod interface.
+
+## The new class must implement:
+getName(): string
+getFee(float $amount): float
+We would then create a GiftVoucher object and pass it to checkout().
+
+
+## We would not need to change
+The PaymentMethod interface.
+The checkout() function.
+Any of the existing payment classes.
+
+This demonstrates polymorphism and the Open/Closed Principle, where new functionality can be added without modifying existing code.
+
+
+## ABSTRACTION
+## Why is export() final?
+The export() method is declared final because it defines the common process followed by all report exporters.
+Every exporter must:
+Generate a header.
+Format the data rows.
+Generate a footer.
+
+Declaring export() as final prevents subclasses from changing this process.
+This ensures that all exporters follow the same report-generation structure.
+
+## Why are formatHeader() and formatRow() abstract?
+The methods formatHeader() and formatRow() are abstract because different exporters require different formatting.
+For Instance:
+
+CsvExporter separates values using commas.
+MarkdownExporter formats data using Markdown table syntax.
+
+Declaring these methods abstract forces each concrete exporter to provide its own implementation.
+
+## Difference Between Interface, Abstract Class and Trait
+
+1. Interface (Exportable)
+
+The interface defines a contract that all exporters must follow.
+It requires the methods:
+export()
+getFileExtension()
+
+2. Abstract Class (ReportExporter)
+
+The abstract class provides common properties and functionality shared by all exporters.
+It stores the report title and date and controls the report-generation process.
+It also declares abstract methods that subclasses must implement.
+
+3. Trait (Timestampable)
+The trait provides reusable functionality.
+Its stamp() method generates a timestamp message that can be used by different classes.
+
+## Conclusion
+
+This project demonstrates abstraction by separating the common report-generation process from the specific formatting required by different file types.
+
+The interface defines the required behavior, the abstract class provides shared functionality, and the trait provides reusable timestamp functionality.
