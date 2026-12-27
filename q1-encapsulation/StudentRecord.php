@@ -1,5 +1,8 @@
+
 <?php
-// Name: Gbli Christian Tetteh
+declare(strict_types=1);
+
+// Name:GBLI CHRISTIAN TETTEH
 // Student ID: 22447916
 // Question 1: Encapsulation
 
@@ -20,12 +23,11 @@ class StudentRecord
         $this->setName($name);
     }
 
-    // Change student's name
     public function setName(string $name): void
     {
         $name = trim($name);
 
-        if ($name === "") {
+        if ($name === '') {
             throw new InvalidArgumentException(
                 "Student name cannot be empty."
             );
@@ -34,15 +36,15 @@ class StudentRecord
         $this->name = $name;
     }
 
-    // Get student's name
     public function getName(): string
     {
         return $this->name;
     }
 
-    // Add a course score
-    public function addScore(string $courseCode, float $score): bool
-    {
+    public function addScore(
+        string $courseCode,
+        float $score
+    ): bool {
         if (!preg_match('/^[A-Z]{4} [0-9]{3}$/', $courseCode)) {
             return false;
         }
@@ -60,31 +62,28 @@ class StudentRecord
         return true;
     }
 
-    // Get a particular course score
     public function getScore(string $courseCode): ?float
     {
         return $this->scores[$courseCode] ?? null;
     }
 
-    // Count courses
     public function getCourseCount(): int
     {
         return count($this->scores);
     }
 
-    // Calculate average score
     public function getAverage(): float
     {
         if (count($this->scores) === 0) {
             return 0.0;
         }
 
-        $average = array_sum($this->scores) / count($this->scores);
+        $average = array_sum($this->scores)
+                 / count($this->scores);
 
         return round($average, 2);
     }
 
-    // Determine course grade
     public function getGrade(string $courseCode): string
     {
         $score = $this->getScore($courseCode);

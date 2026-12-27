@@ -1,114 +1,98 @@
 <?php
-// Name: Gbli Christian Tetteh
+declare(strict_types=1);
+
+// Name: GBLI CHRISTIAN TETTEH
 // Student ID: 22447916
-// Question 1:  Testing
+// Question 1: Encapsulation
 
-require_once "StudentRecord.php";
-
-echo "<pre>";
+require_once 'StudentRecord.php';
 
 try {
+    $student = new StudentRecord(
+        "12345678",
+        "Christian Gbli"
+    );
 
-    // Create student record
-    $student = new StudentRecord("22447916", "Christian");
+    echo "STUDENT ACADEMIC RECORD" . PHP_EOL;
+    echo "------------------------" . PHP_EOL;
 
-    echo "Student ID: " . $student->studentId . "\n";
-    echo "Student Name: " . $student->getName() . "\n\n";
+    echo "Student ID: " . $student->studentId . PHP_EOL;
+    echo "Student Name: " . $student->getName() . PHP_EOL;
 
-    // Add valid scores
-    echo "ADDING VALID SCORES\n";
+    echo PHP_EOL . "ADDING SCORES" . PHP_EOL;
 
-    var_dump($student->addScore("DCIT 201", 85));
-    var_dump($student->addScore("DCIT 203", 76));
-    var_dump($student->addScore("MATH 121", 68));
-    var_dump($student->addScore("STAT 111", 52));
+    $courses = [
+        "DCIT 201" => 85.0,
+        "DCIT 203" => 76.0,
+        "MATH 121" => 68.0,
+        "STAT 111" => 92.0
+    ];
 
-    // Test invalid scores
-    echo "\nTESTING INVALID INPUTS\n";
+    foreach ($courses as $course => $score) {
+        if ($student->addScore($course, $score)) {
+            echo "$course: Score added successfully" . PHP_EOL;
+        }
+    }
+
+    echo PHP_EOL . "TESTING INVALID SCORES" . PHP_EOL;
 
     echo "Score above 100: ";
-    var_dump($student->addScore("DCIT 205", 120));
+    echo $student->addScore("DCIT 205", 105.0)
+        ? "Accepted" : "Rejected";
+    echo PHP_EOL;
 
     echo "Duplicate course: ";
-    var_dump($student->addScore("DCIT 201", 90));
+    echo $student->addScore("DCIT 201", 90.0)
+        ? "Accepted" : "Rejected";
+    echo PHP_EOL;
 
-    echo "Invalid course format: ";
-    var_dump($student->addScore("DCIT201", 70));
+    echo "Invalid course code: ";
+    echo $student->addScore("dcit201", 75.0)
+        ? "Accepted" : "Rejected";
+    echo PHP_EOL;
 
-    echo "Negative score: ";
-    var_dump($student->addScore("DCIT 207", -10));
+    echo PHP_EOL . "ACADEMIC RESULTS" . PHP_EOL;
 
-    // Display course count
-    echo "\nTotal Courses: ";
-    echo $student->getCourseCount() . "\n";
+    foreach ($courses as $course => $score) {
+        echo $course
+            . " | Score: " . $student->getScore($course)
+            . " | Grade: " . $student->getGrade($course)
+            . PHP_EOL;
+    }
 
-    // Display average
-    echo "Average Score: ";
-    echo $student->getAverage() . "\n";
+    echo "Total Courses: "
+        . $student->getCourseCount() . PHP_EOL;
 
-    // Display grades
-    echo "\nCOURSE GRADES\n";
+    echo "Average Score: "
+        . $student->getAverage() . PHP_EOL;
 
-    echo "DCIT 201: " . $student->getGrade("DCIT 201") . "\n";
-    echo "DCIT 203: " . $student->getGrade("DCIT 203") . "\n";
-    echo "MATH 121: " . $student->getGrade("MATH 121") . "\n";
-    echo "STAT 111: " . $student->getGrade("STAT 111") . "\n";
+    echo "Unregistered Course Grade: "
+        . $student->getGrade("DCIT 299")
+        . PHP_EOL;
 
-    echo "DCIT 209: " . $student->getGrade("DCIT 209") . "\n";
-
-    // Test changing name
-    echo "\nTESTING NAME CHANGE\n";
-
-    $student->setName("  Christian Gbli  ");
-
-    echo "Updated Name: " . $student->getName() . "\n";
-
-    // Test empty name
-    echo "\nTESTING EMPTY NAME\n";
+    echo PHP_EOL . "TESTING ENCAPSULATION" . PHP_EOL;
 
     try {
         $student->setName("   ");
     } catch (InvalidArgumentException $e) {
-        echo "Error: " . $e->getMessage() . "\n";
+        echo "Empty name rejected: "
+            . $e->getMessage() . PHP_EOL;
     }
 
-    // Test private property access
-    echo "\nTESTING PRIVATE SCORES\n";
-
     try {
-        echo $student->scores["DCIT 201"];
+        $student->scores = [];
     } catch (Error $e) {
-        echo "Error: " . $e->getMessage() . "\n";
+        echo "Private scores access rejected: "
+            . $e->getMessage() . PHP_EOL;
     }
 
-    // Test readonly student ID
-    echo "\nTESTING READONLY STUDENT ID\n";
-
     try {
-        $student->studentId = "12345678";
+        $student->studentId = "87654321";
     } catch (Error $e) {
-        echo "Error: " . $e->getMessage() . "\n";
+        echo "Readonly student ID modification rejected: "
+            . $e->getMessage() . PHP_EOL;
     }
-
-    // Test invalid student ID
-    echo "\nTESTING INVALID STUDENT ID\n";
-
-    try {
-        $invalidStudent = new StudentRecord("12345", "John");
-    } catch (InvalidArgumentException $e) {
-        echo "Error: " . $e->getMessage() . "\n";
-    }
-
-    // Test empty initial record
-    echo "\nTESTING EMPTY RECORD\n";
-
-    $emptyStudent = new StudentRecord("12345678", "Ama");
-
-    echo "Course Count: " . $emptyStudent->getCourseCount() . "\n";
-    echo "Average: " . $emptyStudent->getAverage() . "\n";
 
 } catch (Exception $e) {
-    echo "Error: " . $e->getMessage();
+    echo "Error: " . $e->getMessage() . PHP_EOL;
 }
-
-echo "</pre>";
