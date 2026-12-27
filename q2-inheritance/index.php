@@ -1,4 +1,5 @@
 <?php
+declare(strict_types=1);
 // Name: Gbli Christian Tetteh
 // Student ID: 22447916
 // Question 2: Testing
