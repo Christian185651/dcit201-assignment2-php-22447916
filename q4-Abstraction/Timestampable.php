@@ -1,4 +1,5 @@
 <?php
+declare(strict_types=1);
 // Name: GBLI CHRSITIAN TETTEH
 // Student ID:22447916
 // TRAITS

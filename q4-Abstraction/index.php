@@ -1,6 +1,7 @@
 <?php
-// Name: Your Name
-// Student ID: Your Student ID
+declare(strict_types=1);
+// Name: GBLI CHRISTIAN TETTEH
+// Student ID: 22447916
 // Question 4
 
 require_once "interfaces/Exportable.php";
@@ -73,11 +74,10 @@ echo "Saved: " . saveReport($markdown, $students, "scores") . "\n";
 echo "\nTesting Abstract Class:\n";
 
 try {
-    // Attempt to instantiate an abstract class
     $reflection = new ReflectionClass(ReportExporter::class);
 
     $reflection->newInstance($title, $date);
 
-} catch (Error $e) {
-    echo "Error: " . $e->getMessage();
+} catch (ReflectionException $e) {
+    echo "Error: " . $e->getMessage() . "\n";
 }

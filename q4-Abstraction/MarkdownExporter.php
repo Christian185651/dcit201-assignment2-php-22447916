@@ -1,4 +1,5 @@
 <?php
+declare(strict_types=1);
 // Name: GBLI CHRISTIAN TETTEH
 // Student ID: 22447916
 // Question 4 The Markdown exporter creates a heading and a Markdown table.
