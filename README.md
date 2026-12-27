@@ -1,6 +1,9 @@
 # dcit201-assignment2-php-22447916
 Student ID: 22447916
 Student Name:GBLI CHRISTIAN TETTEH
+
+https://github.com/Christian185651/dcit201-assignment2-php-22447916.git
+i used AI to understand the concept fo the questions and how to code them
 ## EXPECTED OUTPUT
 ## q1-encapsulation
 ADDING VALID SCORES
