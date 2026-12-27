@@ -165,3 +165,46 @@ The applyDiscount() method is defined in the parent class because all products c
 Through inheritance, FoodItem, ElectronicItem, and SmartPhone can use the method without rewriting it.
 
 This promotes code reuse and reduces duplication.
+
+
+## Q3-POLYMORPHISM
+
+# OUTPUT
+Amount: GHS 200.00
+Payment Method: MTN Mobile Money
+Fee: GHS 2.00
+Total: GHS 202.00
+--------------------------
+Amount: GHS 200.00
+Payment Method: Card ending in 3456
+Fee: GHS 5.00
+Total: GHS 205.00
+--------------------------
+Amount: GHS 200.00
+Payment Method: Cash Payment
+Fee: GHS 0.00
+Total: GHS 200.00
+--------------------------
+Amount: GHS 200.00
+Payment Method: GCB Bank Transfer
+Fee: GHS 3.50
+Total: GHS 203.50
+--------------------------
+Total Fees: GHS 10.50
+
+Testing Invalid Mobile Money Number:
+Error: Invalid mobile money number
+
+## How does checkout() produce different results without changing its code?
+
+The checkout() function uses polymorphism through the PaymentMethod interface.
+All four payment classes implement the same interface and provide their own implementations of getName() and getFee().
+When an object is passed to checkout(), PHP automatically calls the methods belonging to that particular object.
+
+## For example:
+MobileMoney calculates a 1% fee.
+CardPayment calculates a 2.5% fee.
+CashPayment returns zero fees.
+BankTransfer returns a fixed fee of GHS 3.50.
+Therefore, the same checkout() function produces different results depending on the payment object received.
+No conditional statements are required to identify the object's class.
