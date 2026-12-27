@@ -265,7 +265,7 @@ It also declares abstract methods that subclasses must implement.
 The trait provides reusable functionality.
 Its stamp() method generates a timestamp message that can be used by different classes.
 
-## Conclusion
+##  Conclusion
 
 This project demonstrates abstraction by separating the common report-generation process from the specific formatting required by different file types.
 
