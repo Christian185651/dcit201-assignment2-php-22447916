@@ -1,5 +1,6 @@
 // Bank Transfer
 <?php
+declare(strict_types=1);
 class BankTransfer implements PaymentMethod {
 
     public function __construct(

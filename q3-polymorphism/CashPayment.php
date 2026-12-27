@@ -1,5 +1,6 @@
 <?php
 // Cash Payment
+declare(strict_types=1);
 class CashPayment implements PaymentMethod {
 
     public function getName(): string {

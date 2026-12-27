@@ -1,5 +1,6 @@
 // Mobile Money
 <?php
+declare(strict_types=1);
 class MobileMoney implements PaymentMethod {
 
     public function __construct(

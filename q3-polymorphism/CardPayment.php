@@ -1,4 +1,6 @@
 // Card Payment
+<?php
+declare(strict_types=1);
 class CardPayment implements PaymentMethod {
 
     public function __construct(

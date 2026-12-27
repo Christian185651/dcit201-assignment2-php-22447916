@@ -1,7 +1,7 @@
 <?php
 // Name: GBLI CHRISTIAN TETTEH
 // Student ID:22447916
-
+declare(strict_types=1);
 require_once "PaymentMethod.php";
 
 // Checkout function
